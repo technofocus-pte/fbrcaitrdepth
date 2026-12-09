@@ -1117,10 +1117,14 @@ In each step, enter the prompt in the **Ask a question to test the data agent’
 
 
 ### More prompts to try (optional):
-    - `Which stores have a cold-chain exception according to the Cold-chain exception rule?`
-    - `List the late replenishment shipments and how late each one is.`
-    - `Which products are stocked at the most stores?`
-    - `Summarize the inventory health of Portland Market.`
+
+`Which stores have a cold-chain exception according to the Cold-chain exception rule?`
+
+`List the late replenishment shipments and how late each one is.`
+
+`Which products are stocked at the most stores?`
+
+`Summarize the inventory health of Portland Market.`
 
 
 **Troubleshooting:** If an answer looks wrong or ignores a definition, select **…** next to **RetailSalesOntology** in the **Explorer** pane and select **Download ontology context** to check what the agent received. If you changed the ontology, select **Refresh**; otherwise, the agent picks up ontology changes within about 10 minutes.
