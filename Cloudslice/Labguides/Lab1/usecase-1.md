@@ -8,20 +8,14 @@ The **Ontology (preview)** item in **Microsoft Fabric IQ** is a business-centric
 
 ## Scenario
 
-**Zava** is a fictional multi-region retailer that sells general merchandise, perishable goods, and frozen products, such as ice cream and frozen pizza, through its network of stores. Regional distribution centers ship products to the stores, and every store has refrigeration units that keep frozen products at a safe temperature.
+**Caldova Pharmaceuticals** is a fictional pharmaceutical company that runs a multi-region chain of pharmacy stores. Besides medicines, the stores sell everyday groceries, household goods, and frozen products (such as ice cream), and they are supplied by regional distribution centers.
 
-Frozen products are Zava’s highest-risk category. When a store’s freezer runs too warm, or a popular product runs out, Zava loses sales and has to throw stock away. The data that the store operations team needs to spot these problems is spread across several systems:
-- **Store, product, inventory, and shipment data** in a lakehouse
-- **Real-time telemetry** from the refrigeration units (temperature, humidity, and door status) in an eventhouse
+The operations team needs to answer this question quickly:
 
+> *Which high-priority stores in the West have frozen products below safety stock, a recent refrigeration-temperature exception, and on-shelf availability below target? For each store, show the next inbound shipment and its expected arrival.*
 
-Every week, the operations team needs to answer this question:
+The answer needs data from four places: store **inventory**, **refrigeration telemetry**, **store** details, and **shipments**. Today, someone joins them by hand. In this session, you are a Caldova data engineer. You build an ontology named **RetailSalesOntology** that connects these sources in business terms, add business definitions and rules, and then ask the **Ontology agent** the question in plain English.
 
-*Which high-priority stores in the West have frozen products below safety stock, a recent refrigeration-temperature exception, and on-shelf availability below target? For each store, show the next inbound shipment and its expected arrival.*
-
-Today, an analyst answers it by joining tables by hand, and each team has its own definition of terms such as *high-priority store*, *low on-shelf availability*, and *cold-chain exception*.
-
-In this lab, you are a data engineer at Zava. You build an ontology named `RetailSalesOntology` in **Microsoft Fabric IQ** that describes Zava’s stores, products, inventory, shipments, and refrigeration units in business terms, with shared definitions and rules. You then use the **Ontology agent** to answer the question in natural language. Finally, you create the **Zava Ops Agent**, a Fabric data agent that gives the operations team the same answers.
 
 ### Objectives
 
@@ -38,7 +32,7 @@ In this lab, you will:
 
 The solution has four layers. The **data layer** in OneLake holds Zava’s lakehouse tables and refrigeration telemetry. The **semantic layer** in Fabric IQ describes that data in business terms with the ontology, and a graph model is materialized from it. In the **agent layer**, the Ontology agent and the Zava Ops Agent use the ontology as context. In the **consumption layer**, data engineers build the ontology, and the operations team asks questions in Fabric and other Microsoft tools.
 
-![](https://raw.githubusercontent.com/technofocus-pte/fbrcaitrdepth/refs/heads/main/Cloudslice/Labguides/Lab1/media/image1.png)
+![Architecture diagram: Caldova business data and freezer telemetry flow into a lakehouse and an eventhouse, then into the Fabric IQ ontology, which supports the Ontology agent and the Caldova Ops Agent](./media/Caldova_Architecture_Diagram.png)
 
 ## Detailed architecture
 
