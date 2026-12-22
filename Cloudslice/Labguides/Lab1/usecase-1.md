@@ -33,7 +33,7 @@ In this lab, you will:
 
 ## Solution architecture
 
-The solution has four layers. The **data layer** in OneLake holds Zava’s lakehouse tables and refrigeration telemetry. The **semantic layer** in Fabric IQ describes that data in business terms with the ontology, and a graph model is materialized from it. In the **agent layer**, the Ontology agent and the Zava Ops Agent use the ontology as context. In the **consumption layer**, data engineers build the ontology, and the operations team asks questions in Fabric and other Microsoft tools.
+Caldova's business data is loaded into a lakehouse, and its freezer telemetry into an eventhouse. The ontology connects both and adds business meaning. Data engineers use the **Ontology agent** to build and check the model, and the operations team asks questions through the **Fabric data agent**.
 
 ![Architecture diagram: Caldova business data and freezer telemetry flow into a lakehouse and an eventhouse, then into the Fabric IQ ontology, which supports the Ontology agent and the Caldova Ops Agent](./media/Caldova_Architecture_Diagram.png)
 
