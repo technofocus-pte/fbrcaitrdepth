@@ -1073,39 +1073,39 @@ In each step, enter the prompt in the **Ask a question to test the data agent's 
 
     +++Which frozen products are stocked at Tier 1 stores in the West?+++
 
-    ![](./media/image187.png)
+    ![](./media/image200.png)
 
 2.  Review the answer. The agent returns a table of the three frozen products (**Four Cheese Pizza**, **Wild Blueberries**, and **Vanilla Bean Ice Cream**) and the Tier 1 West stores that stock them.
 
-    ![](./media/image188.png)
+    ![](./media/image201.png)
 
 3.  Scroll down to see the detailed results table that the agent returned.
 
-    ![](./media/image189.png)
+    ![](./media/image202.png)
 
 4.  Enter the follow-up prompt:
 
     +++Which of those inventory positions are below safety stock?+++
 
-    ![](./media/image190.png)
+    ![](./media/image203.png)
 
     Review the answer. **Vanilla Bean Ice Cream** is below safety stock at **Portland Market** (6 on hand) and **Seattle Market** (8 on hand).
 
-    ![](./media/image192.png)
+    ![](./media/image204.png)
 
 5.  Try the following prompts. Each one tests a different part of the ontology:
 
     - **Business definition from the metadata:** +++What is the on-shelf availability of frozen products for each store? Flag the stores with low on-shelf availability.+++
 
-      ![](./media/image193.png)
+      ![](./media/image205.png)
 
       Review the answer. The agent can also show the result as a chart.
 
-      ![](./media/image194.png)
+      ![](./media/image206.png)
 
     - **Telemetry from the eventhouse (KQL):** +++Which refrigeration units in Seattle had the highest temperature readings?+++
 
-      ![](./media/image195.png)
+      ![](./media/image207.png)
 
 6.  Ask the scenario question in two parts. The data agent sends each question to one underlying source, so it doesn't combine the lakehouse and the eventhouse in a single query:
 
@@ -1113,7 +1113,7 @@ In each step, enter the prompt in the **Ask a question to test the data agent's 
 
       Review the answer. The agent lists **Portland Market** and **Seattle Market**.
 
-      ![](./media/image196.png)
+      ![](./media/image208.png)
 
     - +++For those stores, did any refrigeration unit stay above -18 °C for more than 20 minutes recently?+++
 
@@ -1139,13 +1139,13 @@ In each step, enter the prompt in the **Ask a question to test the data agent's 
 
 1.  On the **Home** ribbon, select **Publish**.
 
-    ![](./media/image197.png)
+    ![](./media/image209.png)
 
 2.  In the **Publish data agent** dialog, enter the following description, and then select **Publish**:
 
     +++Answers Caldova Pharmaceuticals operations questions about store inventory, safety stock, on-shelf availability, inbound shipments, refrigeration units, and freezer telemetry, using the RetailSalesOntology business definitions and rules.+++
 
-    ![](./media/image198.png)
+    ![](./media/image210.png)
 
 3.  Verify that the agent is published. You can switch between the **Draft** and **Published** versions from the menu in the upper-right corner.
 
@@ -1155,11 +1155,11 @@ In each step, enter the prompt in the **Ask a question to test the data agent's 
 
 1.  In the left navigation bar, select your workspace, and then select **Workspace settings** in the upper-right corner.
 
-    ![](./media/image199.png)
+    ![](./media/image211.png)
 
 2.  On the **General** tab, scroll down to **Delete workspace**, select **Remove this workspace**, and then confirm the deletion.
 
-    ![](./media/image191.png)
+    ![](./media/image212.png)
 
 **Note:** Deleting the workspace also deletes the ontology, the graph model, and the data agent. If you plan to try the optional extensions, do them before you clean up.
 
