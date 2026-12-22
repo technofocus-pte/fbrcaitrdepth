@@ -1067,7 +1067,7 @@ How it works: the **ontology** provides the business meaning (entity types, rela
 
 ### Task 3: Test the data agent
 
-In each step, enter the prompt in the **Ask a question to test the data agent’s response** box, and then select the **Send** arrow. After each answer, expand the steps under it to see which source the agent used and the query that it generated.
+In each step, enter the prompt in the **Ask a question to test the data agent's response** box, and then select the **Send** arrow. After each answer, expand the steps under it to see which source the agent used and the query that it generated.
 
 1.  Enter the following prompt:
 
@@ -1089,21 +1089,37 @@ In each step, enter the prompt in the **Ask a question to test the data agent’
 
     ![](./media/image190.png)
 
+    Review the answer. **Vanilla Bean Ice Cream** is below safety stock at **Portland Market** (6 on hand) and **Seattle Market** (8 on hand).
+
+    ![](./media/image192.png)
+
 5.  Try the following prompts. Each one tests a different part of the ontology:
 
     - **Business definition from the metadata:** +++What is the on-shelf availability of frozen products for each store? Flag the stores with low on-shelf availability.+++
 
+      ![](./media/image193.png)
+
+      Review the answer. The agent can also show the result as a chart.
+
+      ![](./media/image194.png)
+
     - **Telemetry from the eventhouse (KQL):** +++Which refrigeration units in Seattle had the highest temperature readings?+++
 
-    - **Shipments:** +++What inbound shipments are expected for Seattle Market, and when do they arrive?+++
+      ![](./media/image195.png)
 
-6.  Ask the scenario question in two parts. The data agent sends each question to one underlying source, so it doesn’t combine the lakehouse and the eventhouse in a single query:
+6.  Ask the scenario question in two parts. The data agent sends each question to one underlying source, so it doesn't combine the lakehouse and the eventhouse in a single query:
 
     - +++Which Tier 1 stores in the West have frozen products below safety stock and on-shelf availability below target? Show the next inbound shipment for each store.+++
 
+      Review the answer. The agent lists **Portland Market** and **Seattle Market**.
+
+      ![](./media/image196.png)
+
     - +++For those stores, did any refrigeration unit stay above -18 °C for more than 20 minutes recently?+++
 
-    Compare the result with the Ontology agent’s answer in Exercise 6.
+      **Note:** The agent might reply that it can't verify this, because the answer needs a join between the lakehouse and the eventhouse, and *recently* isn't defined.
+
+    Compare the results with the Ontology agent's answer in Exercise 6.
 
 7.  To start a new conversation at any time, select **Clear chat** (the brush icon at the top of the test pane).
 
@@ -1117,25 +1133,29 @@ In each step, enter the prompt in the **Ask a question to test the data agent’
 
 - +++Summarize the inventory health of Portland Market.+++
 
-**Troubleshooting:** If an answer looks wrong or ignores a definition, select **…** next to **RetailSalesOntology** in the **Explorer** pane and select **Download ontology context** to check what the agent received. If you changed the ontology, select **Refresh**; otherwise, the agent picks up ontology changes within about 10 minutes.
+**Troubleshooting:** If an answer looks wrong or ignores a definition, select **...** next to **RetailSalesOntology** in the **Explorer** pane and select **Download ontology context** to check what the agent received. If you changed the ontology, select **Refresh**; otherwise, the agent picks up ontology changes within about 10 minutes.
 
 ### Task 4: Publish the data agent
 
 1.  On the **Home** ribbon, select **Publish**.
 
-2.  Enter the following description, and then select **Publish**:
+    ![](./media/image197.png)
+
+2.  In the **Publish data agent** dialog, enter the following description, and then select **Publish**:
 
     +++Answers Caldova Pharmaceuticals operations questions about store inventory, safety stock, on-shelf availability, inbound shipments, refrigeration units, and freezer telemetry, using the RetailSalesOntology business definitions and rules.+++
 
+    ![](./media/image198.png)
+
 3.  Verify that the agent is published. You can switch between the **Draft** and **Published** versions from the menu in the upper-right corner.
 
-**Note:** Colleagues need **Read** access to the ontology, the lakehouse, and the eventhouse. Sharing the agent doesn’t give access to the data, because queries always run with the user’s own permissions. After publishing, the agent can also be used from **Microsoft 365 Copilot**, **Teams**, **Copilot Studio**, and **Microsoft Foundry**.
+**Note:** Colleagues need **Read** access to the ontology, the lakehouse, and the eventhouse. Sharing the agent doesn't give access to the data, because queries always run with the user's own permissions. After publishing, the agent can also be used from **Microsoft 365 Copilot**, **Teams**, **Copilot Studio**, and **Microsoft Foundry**.
 
-**Discussion (instructor):** Two agents, one ontology. The Ontology agent helps the data team build and check the model; the data agent serves the business. Both use the same definitions of Tier 1, low on-shelf availability, and cold-chain exception, because those definitions live in the ontology.
-
-## Exercise 8: Clean up (2 min)
+## Exercise 8: Clean up
 
 1.  In the left navigation bar, select your workspace, and then select **Workspace settings** in the upper-right corner.
+
+    ![](./media/image199.png)
 
 2.  On the **General** tab, scroll down to **Delete workspace**, select **Remove this workspace**, and then confirm the deletion.
 
