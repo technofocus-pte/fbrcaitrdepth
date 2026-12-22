@@ -1156,4 +1156,12 @@ In each step, enter the prompt in the **Ask a question to test the data agent’
 
 ## Summary
 
-In this lab, you built **RetailSalesOntology**, a business model of Zava’s store operations. You bound seven entity types, including the inherited **Frozen Product**, to a lakehouse and an eventhouse, connected them with six relationship types, and added metadata, business rules, and a saved version. You explored the ontology and materialized a graph to follow the path from a store to its products. The **Ontology agent** answered a cross-domain question without a single join, and you connected the same ontology to a **Fabric data agent**, tested it, and published it for the operations team.
+In this lab, you built a business-friendly model of Caldova Pharmaceuticals' store operations. You loaded store, product, inventory, shipment, and refrigeration unit data into a lakehouse, and freezer telemetry into an eventhouse. You then bound seven entity types to that data, including the inherited **Frozen Product**, and connected them with six relationship types.
+
+You added the business definitions and rules that Caldova's teams share, saved a version, explored the ontology, and materialized a graph to follow the path from a store to its products. The **Ontology agent** then answered a question that combines inventory, refrigeration telemetry, store, and shipment data in plain English, without you writing a single join.
+
+Finally, you connected the same ontology to a **Fabric data agent** named **Caldova Ops Agent**, tested it with business prompts, and published it. Caldova's operations team can now:
+
+- Find the stores that need action first.
+- Check stock levels, freezer exceptions, and inbound shipments by asking questions in plain English.
+- Get answers based on the same business definitions every time.
