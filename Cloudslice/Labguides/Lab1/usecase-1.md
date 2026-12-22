@@ -8,14 +8,17 @@ The **Ontology (preview)** item in **Microsoft Fabric IQ** is a business-centric
 
 ## Scenario
 
-**Caldova Pharmaceuticals** is a fictional pharmaceutical company that runs a multi-region chain of pharmacy stores. Besides medicines, the stores sell everyday groceries, household goods, and frozen products (such as ice cream), and they are supplied by regional distribution centers.
+**Caldova Pharmaceuticals** is a fictional pharmaceutical company that runs pharmacy stores in cities such as Seattle, Portland, and San Francisco. Along with medicines, the stores sell everyday health, household, and food items, including frozen products that must stay at the right temperature. Regional distribution centers restock the stores, and sensors track the temperature of every refrigeration unit.
 
-The operations team needs to answer this question quickly:
+One morning, the operations team learns that a freezer in the Seattle store has been running warm. The store manager needs to know which products are affected, whether there is enough stock, and when the next delivery arrives. The answers exist, but stock and shipment records are in one system and freezer readings are in another. By the time an analyst combines them, products may be spoiled and shelves may be empty.
 
-> *Which high-priority stores in the West have frozen products below safety stock, a recent refrigeration-temperature exception, and on-shelf availability below target? For each store, show the next inbound shipment and its expected arrival.*
+Caldova faces three main problems:
 
-The answer needs data from four places: store **inventory**, **refrigeration telemetry**, **store** details, and **shipments**. Today, someone joins them by hand. In this session, you are a Caldova data engineer. You build an ontology named **RetailSalesOntology** that connects these sources in business terms, add business definitions and rules, and then ask the **Ontology agent** the question in plain English.
+- Store, stock, shipment, and freezer data are not connected.
+- Teams use different meanings for terms such as *high-priority* and *at risk*.
+- The operations team depends on data engineers for every new question.
 
+As a Caldova data engineer, you solve this with Microsoft Fabric. You bring the data into a lakehouse and an eventhouse, connect it in an ontology named **RetailSalesOntology**, and publish a data agent named **Caldova Ops Agent**. The operations team can then ask in plain English which stores need help first, why, and when the next shipment arrives.
 
 ### Objectives
 
@@ -34,11 +37,6 @@ The solution has four layers. The **data layer** in OneLake holds Zava’s lakeh
 
 ![Architecture diagram: Caldova business data and freezer telemetry flow into a lakehouse and an eventhouse, then into the Fabric IQ ontology, which supports the Ontology agent and the Caldova Ops Agent](./media/Caldova_Architecture_Diagram.png)
 
-## Detailed architecture
-
-The following diagram shows the components that you create in each exercise of this lab.
-
-![](https://raw.githubusercontent.com/technofocus-pte/fbrcaitrdepth/refs/heads/main/Cloudslice/Labguides/Lab1/media/image2.png)
 
 ### Prerequisites
 
