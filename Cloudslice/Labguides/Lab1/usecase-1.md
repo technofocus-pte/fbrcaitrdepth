@@ -893,7 +893,8 @@ The graph is **optional**: the ontology works without it. You add a graph when t
 
 **Note:** You only need keys for the entity types that go into the graph. **Refrigeration Telemetry** comes from the eventhouse, and only lakehouse (delta) tables can be projected into the graph.
 
-### Task 3: Materialize the graph
+### Task 3: Materialize the graph(Optional)
+[!IMPORTANT] Materializing the entire ontology can take more than one hours to complete. This is a temporary issue. To avoid extended processing times, materialize only the required components.
 
 1.  Select **Home** in the breadcrumb, and then select **Manage graph** on the ribbon.
 
