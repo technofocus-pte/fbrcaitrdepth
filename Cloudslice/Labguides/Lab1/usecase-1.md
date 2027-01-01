@@ -128,7 +128,9 @@ In this exercise, you prepare the two data sources for the ontology: a lakehouse
 
 6.  In the **Open** dialog, go to **C:\LabFiles\Lab1**. Hold down **Ctrl** and select these five files: **dim_refrigeration_units**, **dimlocations**, **dimproducts**, **fact_inventory_positions**, and **factshipments**. Select **Open**.
 
-    ![](./media/image7.png)
+> **Important:** This step uploads files from **C:\LabFiles\Lab1** on the VM. If the folder or any of the files are missing, open the +++https://github.com/technofocus-pte/aitrlbflsdepth/tree/main/Labfiles+++ in the VM browser and download the lab files. Copy them to **C:\LabFiles\Lab1**, extracting them first if they download as a .zip file, and then continue with this step.
+
+![](./media/image7.png)
 
     **Important:** Don’t select **refrigeration_telemetry**. You load that file into the eventhouse in Task 3.
 
@@ -144,43 +146,43 @@ In this exercise, you prepare the two data sources for the ontology: a lakehouse
 
     ![](./media/image10.png)
 
-10. Hover over **dimlocations.csv**, select the **…** (More options) icon, and then select **Load to Tables** \> **New table**.
+11. Hover over **dimlocations.csv**, select the **…** (More options) icon, and then select **Load to Tables** \> **New table**.
 
     ![](./media/image11.png)
 
-11. In the **Load file to new table** dialog, keep the table name **dimlocations** and the default settings, and then select **Load**.
+12. In the **Load file to new table** dialog, keep the table name **dimlocations** and the default settings, and then select **Load**.
 
     ![](./media/image12.png)
 
-12. Wait until **dimlocations** appears under **Tables** in the **Explorer** pane.
+13. Wait until **dimlocations** appears under **Tables** in the **Explorer** pane.
 
     ![](./media/image13.png)
 
-13. Repeat steps 10 to 12 for **dimproducts.csv**: select **…** \> **Load to Tables** \> **New table**, and then select **Load**.
+14. Repeat steps 10 to 12 for **dimproducts.csv**: select **…** \> **Load to Tables** \> **New table**, and then select **Load**.
 
     ![](./media/image14.png)
 
     ![](./media/image15.png)
 
-14. Repeat the same steps for **fact_inventory_positions.csv**.
+15. Repeat the same steps for **fact_inventory_positions.csv**.
 
     ![](./media/image16.png)
 
     ![](./media/image17.png)
 
-15. Repeat the same steps for **factshipments.csv**.
+16. Repeat the same steps for **factshipments.csv**.
 
     ![](./media/image18.png)
 
     ![](./media/image19.png)
 
-16. Repeat the same steps for **dim_refrigeration_units.csv**.
+17. Repeat the same steps for **dim_refrigeration_units.csv**.
 
     ![](./media/image20.png)
 
     ![](./media/image21.png)
 
-17. Expand **Tables** in the **Explorer** pane, and verify that it contains five tables: **dim_refrigeration_units**, **dimlocations**, **dimproducts**, **fact_inventory_positions**, and **factshipments**.
+18. Expand **Tables** in the **Explorer** pane, and verify that it contains five tables: **dim_refrigeration_units**, **dimlocations**, **dimproducts**, **fact_inventory_positions**, and **factshipments**.
 
     ![](./media/image22.png)
 
